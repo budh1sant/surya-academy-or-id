@@ -24,8 +24,8 @@ footer{background:#0b2a5b;color:#dbeafe;padding:2.5rem 5%;line-height:1.8}
 <header><div class="logo"><div class="mark">S</div><div><b>Surya Putra Academy</b><small>Education &amp; Training Development Center</small></div></div>
 <nav><a href="#beranda">Beranda</a><a href="#program">Program</a><a href="#harga">Harga</a><a href="#layanan">Layanan</a><a href="#kontak">Kontak</a></nav></header>
 <div class="hero" id="beranda"><span class="tag">Bersama Membangun Pendidikan Vokasi yang Lebih Baik</span>
-<h1>Olah data jadi mudah, seru, dan <span>siap pakai</span> untuk masa depanmu!</h1>
-<p>Kursus Excel &amp; Google Sheets untuk siswa SMA/SMK usia 15–18 tahun, pelatihan guru, pembuatan website sekolah, dan pendampingan e-learning Moodle &amp; Google Workspace for Education.</p>
+<h1 id="heroTitle">Olah data jadi mudah, seru, dan <span>siap pakai</span> untuk masa depanmu!</h1>
+<p id="heroText">Kursus Excel &amp; Google Sheets untuk siswa SMA/SMK usia 15–18 tahun, pelatihan guru, pembuatan website sekolah, dan pendampingan e-learning Moodle &amp; Google Workspace for Education.</p>
 <a class="btn" href="https://wa.me/6281330533131?text=Halo%20Surya%20Putra%20Academy%2C%20saya%20ingin%20daftar%20trial%20gratis." target="_blank">Daftar Trial Gratis</a>
 <a class="btn alt" href="https://surya-academy.web.id/" target="_blank">Masuk E-Learning</a></div>
 <section id="program"><h2>Program Kursus</h2><div class="grid">
@@ -50,8 +50,59 @@ footer{background:#0b2a5b;color:#dbeafe;padding:2.5rem 5%;line-height:1.8}
 WhatsApp: <a href="https://wa.me/6281330533131">(+62) 81330-533-131</a><br>
 Email: info@surya-academy.or.id<br>
 E-Learning: <a href="https://surya-academy.web.id/">surya-academy.web.id</a></p></section>
-<footer>Surya Putra Academy — Bersama Membangun Pendidikan Vokasi yang Lebih Baik<br>© 2026 Surya Putra Academy</footer>
+<footer>Surya Putra Academy — Bersama Membangun Pendidikan Vokasi yang Lebih Baik<br>© 2026 Surya Putra Academy &nbsp; <a href="#admin" onclick="openAdmin()">Admin</a></footer>
 <a class="wa" href="https://wa.me/6281330533131" target="_blank">💬 WhatsApp</a>
 <script>
 const d=new Date();document.getElementById('tgl').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-</script></body></html>
+</script>
+<div id="adminBox" style="display:none;position:fixed;inset:0;background:#0008;z-index:50;overflow:auto;padding:2rem 5%">
+<div style="background:#fff;border-radius:18px;padding:1.5rem;max-width:760px;margin:auto">
+<h2>Admin Surya Putra Academy</h2>
+<div id="loginForm"><label>Email<br><input id="admEmail" value="budisantosa80@guru.smk.belajar.id" style="width:100%;padding:.7rem"></label><br>
+<label>Kata sandi<br><input id="admPass" type="password" style="width:100%;padding:.7rem"></label><br>
+<button class="btn" onclick="admLogin()">Masuk</button> <button class="btn alt" onclick="closeAdmin()">Tutup</button><p id="admMsg"></p></div>
+<div id="editForm" style="display:none">
+<label>Judul utama<br><textarea id="fHero" rows="2" style="width:100%"></textarea></label><br>
+<label>Deskripsi utama<br><textarea id="fText" rows="3" style="width:100%"></textarea></label><br>
+<label>Program (satu baris: Judul | Deskripsi)<br><textarea id="fProgram" rows="6" style="width:100%"></textarea></label><br>
+<label>Harga (satu baris: Paket | Harga | Keterangan)<br><textarea id="fHarga" rows="4" style="width:100%"></textarea></label><br>
+<label>Layanan (satu baris: Judul | Deskripsi)<br><textarea id="fLayanan" rows="6" style="width:100%"></textarea></label><br>
+<label>Kontak<br><textarea id="fKontak" rows="5" style="width:100%"></textarea></label><br>
+<button class="btn" onclick="admSave()">Simpan</button> <button class="btn alt" onclick="admLogout()">Keluar</button><p id="saveMsg"></p></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://zrczqvdvxlmbvjpeikja.supabase.co','sb_publishable_cr-kXW99kik64dxp7iSmEw_7X9VVwHT');
+let content={};
+function applyContent(c){content=c||{};
+ if(c.hero)document.getElementById('heroTitle').textContent=c.hero;
+ if(c.text)document.getElementById('heroText').textContent=c.text;
+ const fill=(id,rows,fn)=>{if(rows&&rows.length)document.querySelector('#'+id+' .grid').innerHTML=rows.map(fn).join('')};
+ fill('program',c.program,r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]||''}</p></div>`);
+ fill('harga',c.harga,r=>`<div class="card"><h3>${r[0]}</h3><div class="price">${r[1]||''}</div><p>${r[2]||''}</p></div>`);
+ fill('layanan',c.layanan,r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]||''}</p></div>`);
+ if(c.kontak)document.querySelector('#kontak p').innerHTML=c.kontak.replace(/\n/g,'<br>');
+}
+async function loadContent(){const {data}=await sb.from('surya_content').select('data').eq('id',1).single();if(data)applyContent(data.data)}
+loadContent();
+function openAdmin(){document.getElementById('adminBox').style.display='block'}
+function closeAdmin(){document.getElementById('adminBox').style.display='none'}
+if(location.hash==='#admin')openAdmin();
+async function admLogin(){const {error}=await sb.auth.signInWithPassword({email:admEmail.value,password:admPass.value});
+ if(error){admMsg.textContent='Gagal masuk: '+error.message;return}
+ loginForm.style.display='none';editForm.style.display='block';
+ fHero.value=content.hero||document.getElementById('heroTitle').textContent;
+ fText.value=content.text||document.getElementById('heroText').textContent;
+ const lines=a=>(a||[]).map(r=>r.join(' | ')).join('\n');
+ fProgram.value=lines(content.program);fHarga.value=lines(content.harga);fLayanan.value=lines(content.layanan);
+ fKontak.value=content.kontak||'';
+}
+async function admSave(){const parse=t=>t.split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(y=>y.trim()));
+ const data={hero:fHero.value,text:fText.value,program:parse(fProgram.value),harga:parse(fHarga.value),layanan:parse(fLayanan.value),kontak:fKontak.value};
+ const {error}=await sb.from('surya_content').upsert({id:1,data});
+ saveMsg.textContent=error?'Gagal simpan: '+error.message:'Tersimpan. Refresh halaman untuk melihat.';
+ if(!error)applyContent(data);
+}
+async function admLogout(){await sb.auth.signOut();closeAdmin()}
+</script>
+</body></html>
