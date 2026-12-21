@@ -115,4 +115,24 @@ async function admSave(){const parse=t=>t.split('\n').filter(x=>x.trim()).map(x=
 }
 async function admLogout(){await sb.auth.signOut();closeAdmin()}
 </script>
+
+<button id="chatBtn" onclick="toggleChat()" style="position:fixed;right:18px;bottom:78px;background:#f97316;color:#fff;border:0;padding:.9rem 1.2rem;border-radius:999px;font-weight:800;box-shadow:0 8px 24px #0003;cursor:pointer;z-index:40">💬 Chat</button>
+<div id="chatBox" style="display:none;position:fixed;right:18px;bottom:140px;width:min(360px,92vw);background:#fff;border-radius:18px;box-shadow:0 16px 40px #0004;z-index:41;overflow:hidden">
+<div style="background:#0b2a5b;color:#fff;padding:1rem;font-weight:800">Kak Surya — Surya Putra Academy</div>
+<div id="chatLog" style="height:280px;overflow:auto;padding:1rem;line-height:1.5"></div>
+<div style="display:flex;gap:.5rem;padding:.7rem;border-top:1px solid #e2e8f0"><input id="chatIn" placeholder="Tanya kursus, harga, jadwal..." style="flex:1;padding:.7rem;border:1px solid #cbd5e1;border-radius:10px" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" style="margin:0" onclick="sendChat()">Kirim</button></div></div>
+<script>
+function toggleChat(){const b=document.getElementById('chatBox');b.style.display=b.style.display==='none'?'block':'none';if(!chatLog.innerHTML)addChat('bot','Halo! Saya Kak Surya. Mau tanya kursus, harga, atau jadwal trial?')}
+function addChat(w,t){chatLog.innerHTML+=`<div style="margin:.5rem 0;text-align:${w==='me'?'right':'left'}"><span style="display:inline-block;background:${w==='me'?'#ffedd5':'#e0f2fe'};padding:.6rem .8rem;border-radius:14px">${t}</span></div>`;chatLog.scrollTop=chatLog.scrollHeight}
+function sendChat(){const q=chatIn.value.trim();if(!q)return;addChat('me',q);chatIn.value='';const x=q.toLowerCase();let a='Untuk info lengkap, chat WhatsApp kami di (+62) 81330-533-131 ya.';
+ if(x.includes('harga')||x.includes('biaya')||x.includes('paket'))a='Paket Dasar 6x Rp675.000, Mahir 10x Rp1.100.000, Pro 14x Rp1.500.000. Per sesi Rp135.000, durasi 90 menit.';
+ else if(x.includes('excel')||x.includes('spreadsheet'))a='Kursus Excel & Google Sheets ada untuk siswa SMA/SMK dan Kelas Profesional karyawan: penjualan, stok, gaji, absensi, dashboard.';
+ else if(x.includes('jaringan'))a='Paket Jaringan Komputer: Dasar, Mahir, Pro. Materi IP, subnetting, LAN/Wi-Fi, DHCP/DNS, router, VLAN, keamanan.';
+ else if(x.includes('perkantoran')||x.includes('word')||x.includes('powerpoint'))a='Paket Aplikasi Perkantoran: Word, Excel, PowerPoint, Google Workspace untuk administrasi kantor.';
+ else if(x.includes('trial')||x.includes('daftar')||x.includes('jadwal'))a='Bisa trial gratis. Klik tombol Daftar Trial Gratis atau WhatsApp (+62) 81330-533-131, jadwal disepakati bersama.';
+ else if(x.includes('alamat')||x.includes('lokasi'))a='Kami di Taman Aloha H7 No. 24, Sukodono, Sidoarjo, Jawa Timur.';
+ else if(x.includes('iht')||x.includes('pelatihan')||x.includes('guru')||x.includes('sekolah'))a='Kami melayani In House Training (IHT) guru, pendampingan Teaching Factory, website sekolah, Google Workspace, dan LMS Moodle.';
+ else if(x.includes('online')||x.includes('e-learning')||x.includes('moodle'))a='E-learning kami di surya-academy.web.id. Kursus juga bisa tatap muka atau online.';
+ setTimeout(()=>addChat('bot',a),300)}
+</script>
 </body></html>
