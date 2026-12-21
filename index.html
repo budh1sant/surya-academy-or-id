@@ -135,4 +135,4 @@ function sendChat(){const q=chatIn.value.trim();if(!q)return;addChat('me',q);cha
  else if(x.includes('online')||x.includes('e-learning')||x.includes('moodle'))a='E-learning kami di surya-academy.web.id. Kursus juga bisa tatap muka atau online.';
  setTimeout(()=>addChat('bot',a),300)}
 </script>
-</body></html>
+<script>setInterval(()=>{let d=new Date();document.getElementById("tgl").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" • "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).replace(/\./g,":")+" WIB"},1000)</script></body></html>
